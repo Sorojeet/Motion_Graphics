@@ -212,7 +212,7 @@ def ARMS(r): return [bpy.data.objects[n] for n in r["arms"]]
 def LEGS(r): return [bpy.data.objects[n] for n in r.get("legs", [])]
 
 def bubble(body, loc, w=2.0, h=.6, size=.26, color=0x1a1a1e, bg=0xffffff, name="bubble"):
-    e = empty(name, loc); c = e.constraints.new('DAMPED_TRACK'); c.track_axis = 'TRACK_Z'; e["cam_track"] = 1
+    e = empty(name, loc); c = e.constraints.new('TRACK_TO'); c.track_axis = 'TRACK_Z'; c.up_axis = 'UP_Y'; e["cam_track"] = 1
     box((w, h, .02), (0, 0, 0), bg, e, emit=.25); t = text(body, size, color, e, (0, 0, .03), name + "_t")
     obj(CONE4, (.24, .24, .28), (0, -h / 2 - .1, 0), bg, e, rot=(3.1416, 0, 0))
     return e
@@ -237,12 +237,13 @@ for (x, y, c) in [(-48, 8, 0xd64f4f), (-60, 18, 0x3f78c4), (-52, -2, 0xefc14d)]:
 # barn
 barn = empty("barn", (-11, 13, 0))
 box((8, 10, 6), (0, 0, 3), 0xb8403a, barn); box((3, .1, 4), (0, -5.02, 2), 0x3a2a22, barn)
-for s in (-1, 1): box((5.4, 10.6, .3), (s * 2.3, 0, 7.15), 0x5a5f6a, barn, rot=(0, s * -.62, 0))
-box((8.02, 10.02, 1.2), (0, 0, 6.3), 0xb8403a, barn).scale = (6.5, 10.02, 1.6)
+for s in (-1, 1): box((5.4, 10.6, .3), (s * 2.2, 0, 7.45), 0x5a5f6a, barn, rot=(0, s * .62, 0))
+for k in range(6): box((7.6 - k * 1.3, 9.9, .5), (0, 0, 6.25 + k * .5), 0xb8403a, barn)
 # farmhouse + porch
 fh = empty("farmhouse", (7, 15, 0))
 box((8, 6, 4), (0, 0, 2), 0xf2e6c8, fh)
-for s in (-1, 1): box((4.8, 6.6, .25), (s * 2.1, 0, 4.9), 0x9a4f3a, fh, rot=(0, s * -.55, 0))
+for s in (-1, 1): box((4.8, 6.6, .25), (s * 2.1, 0, 5.15), 0x9a4f3a, fh, rot=(0, s * .55, 0))
+for k in range(4): box((7.6 - k * 1.9, 5.9, .5), (0, 0, 4.25 + k * .5), 0xf2e6c8, fh)
 box((1.2, .1, 2.2), (0, -3.02, 1.1), 0x6b4a33, fh); box((1.4, .1, 1), (-2.6, -3.02, 2.2), 0x9fd0e8, fh); box((1.4, .1, 1), (2.6, -3.02, 2.2), 0x9fd0e8, fh)
 box((9, 3, .3), (0, -4.5, .15), 0xb8884a, fh)
 for x in (-4.3, 4.3): box((.18, .18, 3), (x, -5.8, 1.5), 0xf2e6c8, fh)
@@ -272,7 +273,8 @@ closed = sign("CLOSED", .32, (1.6, -3.12, 1.6), (0, 0, 0), 1.2, .45, 0xd64f4f, 0
 ss_ = empty("streetsign", (42, 3.6, 0)); obj(CYL, (.14, .14, 3.4), (0, 0, 1.7), 0x6a6e78, ss_); sign("MAIN ST", .32, (0, 0, 3.2), (0, 0, 0), 1.8, .45, 0x2a8a4a, 0xffffff, ss_, "mainst")
 for i, (x, c) in enumerate([(72, 0xa9b4d8), (80, 0xeaa985), (88, 0xd8e4ec), (52, 0xf6b172)]):
     h = empty("house", (x, -13 if i < 3 else 13 + 6, 0), rot=(0, 0, 3.1416 if i < 3 else 0)); box((6, 6, 4), (0, 0, 2), c, h)
-    for s in (-1, 1): box((3.6, 6.6, .25), (s * 1.6, 0, 4.7), 0x6b4a3a, h, rot=(0, s * -.6, 0))
+    for s in (-1, 1): box((3.6, 6.6, .25), (s * 1.6, 0, 4.95), 0x6b4a3a, h, rot=(0, s * .6, 0))
+    for k in range(3): box((5.6 - k * 1.8, 5.9, .5), (0, 0, 4.25 + k * .5), c, h)
 # feast table
 tb = empty("table", (22, -8, 0)); box((10, 1.6, .1), (0, 0, .85), 0xf6f2ea, tb); box((10, 1.6, .05), (0, 0, .82), 0x9a6b42, tb)
 for x in (-4.6, 4.6):
@@ -287,16 +289,16 @@ hens = [chicken((-6 + i * .9, -2 - (i % 2) * .7, 0), rotz=rnd.uniform(-3, 3)) fo
 cows = [cow((-14 + i * 3.2, 4.5, 0), rotz=-1.5708) for i in range(3)]
 farmer = human((-8.5, -3.5, 0), rotz=1.5708, shirt=0x6a8a4a, pants=0x3a4a6a, hat=0xd8b878)
 contract = sign("CONTRACT", .34, (0, -.0, 0), (0, 0, 0), 1.8, .9, 0xf6f2ea, 0x1a1a1e, None, "contract")
-contract.parent = cows[1]; contract.location = (1.35, 0, 1.6); contract.rotation_euler = (0, 0, -1.5708)
+contract.parent = cows[1]; contract.location = (1.75, 0, 1.95); contract.rotation_euler = (0, 0, 1.5708)
 dogo = dog((5.5, 9.8, .3), rotz=-1.9); owner = human((7.6, 7.3, 0), rotz=1.9, shirt=0xd86a5a, pants=0x4a3a2a, skin=0xb8805a, hair=0x2a1a12)
-cato = cat((2.2, 9.2, 1.0), rotz=-.4)
+cato = cat((.8, 9.2, 1.06), rotz=-.4)
 perch = empty("perch", (-5.5, 5.5, 0)); obj(CYL, (.1, .1, 1.6), (0, 0, .8), 0x6b4a33, perch); box((.7, .08, .08), (0, 0, 1.6), 0x6b4a33, perch)
 parrot = bird((-5.5, 5.5, 1.6), rotz=-1.5708, c=0x3f9a48, beak=0x2a2a2a, headc=0xd64f4f, scale=1.3)
-pig1 = pig((-7.6, 5.2, 0), rotz=-.4); vis_h = human((-3.4, 5.2, 0), rotz=3.1416 + .3, shirt=0x4fa28f)
+pig1 = pig((-6.9, 5.0, 0), rotz=-.6); vis_h = human((-4.2, 5.0, 0), rotz=3.1416 + .4, shirt=0x4fa28f)
 crows = [bird((41.6 + i * .4, 3.6, 3.45), rotz=-1.5708 + (i - 1) * .2) for i in range(3)]
 crow_ground = bird((43.3, 2.6, 0), rotz=2.4)
 pig2 = pig((46.4, 6.0, 0), rotz=-1.5708); notdinner = sign("NOT DINNER", .26, (0, 0, 0), (0, 0, 0), 1.6, .5, 0xffffff, 0xd64f4f, None, "notdinner")
-notdinner.parent = pig2; notdinner.location = (.3, 0, 1.45); notdinner.rotation_euler = (0, 0, -1.5708)
+notdinner.parent = pig2; notdinner.location = (.9, 0, 1.3); notdinner.rotation_euler = (0, 0, 1.5708)
 argue = [human((44.2, 5.0, 0), rotz=.2, shirt=0x3f78c4), human((48.6, 5.0, 0), rotz=2.9, shirt=0xefc14d, pants=0x5a4a3a, skin=0x8a5a3a, hair=0x1a1a1a)]
 horse1 = horse((60.4, 9.6, .6), rotz=-1.5708); goat1 = goat((63.2, 9.6, .6), rotz=-1.5708); goose1 = goose((62, 8.6, 2.1), rotz=-1.5708)
 crowd = []
@@ -313,8 +315,8 @@ def B(key_, body, loc, w=2.2, size=.26): bubbles[key_] = bubble(body, loc, w=w, 
 B("rooster", "What day is it?", (-2, 0, 2.6), 2.4)
 B("cow", "We want a contract.", (-7.8, 4.5, 3.2), 3.0)
 B("dog", "I HATE the vet.", (5.5, 9.8, 1.9), 2.2)
-B("cat", "...", (2.2, 9.2, 1.8), .9, .4)
-B("pig1", "OINK OINK", (-7.6, 5.2, 1.6), 1.8)
+B("cat", "...", (.8, 9.2, 1.9), .9, .4)
+B("pig1", "OINK OINK", (-6.9, 5.0, 1.6), 1.8)
 B("parrot", "He says: HELLO!", (-5.5, 5.5, 2.8), 2.4)
 B("crow", "M - A - I - N", (42, 3.6, 4.5), 2.2)
 B("argue", "Bacon?!", (46.4, 5, 2.8), 1.6, .3)
@@ -365,13 +367,13 @@ tgt = empty("CamTarget"); tc = cam.constraints.new('TRACK_TO'); tc.target = tgt;
 for e in bubbles.values(): e.constraints[0].target = cam
 SHOTS = [  # (frame a, frame b, cam_from, cam_to, tgt_from, tgt_to)
     (S[0], f_(3.6), (-40, -40, 30), (-10, -14, 8), (-6, 8, 2), (-2, 2, 1.5)),
-    (f_(3.6), S[1], (2.2, -5.5, 2.4), (1.4, -5.0, 2.2), (-2, 0, 1.7), (-2, 0, 1.8)),
+    (f_(3.6), S[1], (-.2, -3.6, 2.2), (-.6, -3.2, 2.1), (-2, 0, 1.75), (-2, 0, 1.85)),
     (S[1], f_(15.2), (-2, -14, 6), (-4, -12, 5), (-9, 3, 1.2), (-9, 4, 1.4)),
     (f_(15.2), S[2], (-3.5, -3.5, 2.8), (-4.5, -3.2, 2.6), (-8, 4.5, 2), (-8, 4.5, 2.1)),
-    (S[2], f_(22.9), (9.6, 3.6, 2.6), (9.2, 4.0, 2.5), (5.5, 9.8, 1.0), (5.6, 9.8, 1.0)),
-    (f_(22.9), S[3], (4.4, 5.6, 2.2), (4.0, 5.9, 2.1), (2.2, 9.2, 1.2), (2.2, 9.2, 1.2)),
-    (S[3], f_(33.1), (-5.5, -1.8, 2.6), (-5.4, -1.2, 2.5), (-5.6, 5.4, 1.4), (-5.6, 5.4, 1.5)),
-    (f_(33.1), S[4], (44.6, -2.6, 3.0), (44.2, -2.2, 3.2), (42, 3.6, 3.2), (42, 3.6, 3.3)),
+    (S[2], f_(22.9), (3.6, 5.6, 2.2), (3.9, 5.8, 2.1), (6.2, 9.2, 1.1), (6.2, 9.2, 1.1)),
+    (f_(22.9), S[3], (-1.2, 5.4, 2.2), (-1.0, 5.7, 2.1), (.8, 9.2, 1.4), (.8, 9.2, 1.4)),
+    (S[3], f_(33.1), (-5.5, -3.0, 2.6), (-5.5, -2.4, 2.5), (-5.5, 5.2, 1.5), (-5.5, 5.2, 1.6)),
+    (f_(33.1), S[4], (43.2, -.6, 3.4), (43.0, -.2, 3.5), (42, 3.6, 3.6), (42, 3.6, 3.7)),
     (S[4], f_(41.9), (45, -6, 4.5), (46, -4.5, 3.8), (46, 9, 2.2), (46, 8, 2.0)),
     (f_(41.9), S[5], (49.4, 0.6, 2.3), (48.8, 1.2, 2.3), (46.4, 5.6, 1.5), (46.4, 5.6, 1.5)),
     (S[5], f_(51.4), (62, -12, 9), (62, -8, 6.5), (62, 12, 4), (62, 10, 3)),
