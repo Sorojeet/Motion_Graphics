@@ -41,7 +41,7 @@ const townG=new THREE.Group(); world.add(townG); bx(townG,120,.06,8,0x5a5c62,0,0
 for(let i=0;i<12;i++){ const t=roundTree(R,[flat(0x4f8a3a),flat(0x5a9a48)],flat(0x6b4a33),.8); t.position.set(-40+i*7.5,0,-7.4); townG.add(t); }
 // wild valley (east, x 200): river, rocks, bushes, hamlet
 const wild=new THREE.Group(); wild.position.set(200,0,0); world.add(wild); bx(wild,200,.05,200,0xa8b85a,0,.005,0).castShadow=false;
-const river=new THREE.Mesh(new THREE.PlaneGeometry(200,6),new THREE.MeshLambertMaterial({color:0x4f8fb8})); river.rotation.x=-Math.PI/2; river.position.set(0,.03,8); wild.add(river);
+const river=new THREE.Mesh(new THREE.PlaneGeometry(200,6),new THREE.MeshLambertMaterial({color:0x4f8fb8})); river.rotation.x=-Math.PI/2; river.position.set(0,.08,8); wild.add(river);
 for(let i=0;i<24;i++){ const r=rk(flat([0x8a8478,0x9a9488,0x7a746a][i%3])); r.position.set(-40+R()*80,0,4+R()*2+(i%2?6:-1)); r.scale.setScalar(.4+R()*.9); wild.add(r); }
 const bushes=[]; for(let i=0;i<10;i++){ const g=new THREE.Group(); g.position.set(-10+i*3,0,-4-(i%2)*2); wild.add(g); const b=shadow(new THREE.Mesh(new THREE.IcosahedronGeometry(1.1,0),flat(0x3f7a38))); b.position.y=.9; g.add(b); for(let j=0;j<7;j++){ const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.1,0),flat(0xd63a5a)); const a=j*.9; m.position.set(Math.cos(a)*.95,.9+Math.sin(j*2)*.5,Math.sin(a)*.95); g.add(m); } bushes.push(g); }
 for(let i=0;i<30;i++){ const t=roundTree(R,[flat(0x3f7a38),flat(0x4f8a3a)],flat(0x6b4a33),1.1); t.position.set(-80+R()*160,0,-20-R()*50); wild.add(t); }
