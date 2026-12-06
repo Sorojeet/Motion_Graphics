@@ -1,0 +1,165 @@
+{
+ "duration": 73.687,
+ "segments": [
+  {
+   "start": 0.35,
+   "end": 8.687,
+   "num": "27",
+   "unit": "BONES",
+   "caption": "Look at your hands",
+   "fact": "EACH HAND \u00b7 \u00bc OF ALL YOUR BONES",
+   "lines": [
+    {
+     "t": 0.35,
+     "d": 2.389,
+     "text": "What if humans had never evolved hands?"
+    },
+    {
+     "t": 2.939,
+     "d": 5.248,
+     "text": "Each of yours holds twenty seven bones, built for gripping, twisting and pinching."
+    }
+   ]
+  },
+  {
+   "start": 8.687,
+   "end": 17.025,
+   "num": "3.3M",
+   "unit": "YEARS AGO",
+   "caption": "The first tool",
+   "fact": "OLDEST STONE TOOLS \u00b7 KENYA",
+   "lines": [
+    {
+     "t": 8.687,
+     "d": 4.8,
+     "text": "More than three million years ago, our ancestors chipped the first stone tools."
+    },
+    {
+     "t": 13.687,
+     "d": 2.837,
+     "text": "Without hands, that rock just stays a rock."
+    }
+   ]
+  },
+  {
+   "start": 17.025,
+   "end": 27.175,
+   "num": "0",
+   "unit": "TOOLS",
+   "caption": "Nothing to grip",
+   "fact": "NO SPEARS \u00b7 NO BASKETS \u00b7 NO FIRE",
+   "lines": [
+    {
+     "t": 17.025,
+     "d": 4.096,
+     "text": "No spears, no baskets, and no way to carry a burning branch."
+    },
+    {
+     "t": 21.321,
+     "d": 5.355,
+     "text": "Our ancestors would forage like other animals, eating only what they could reach."
+    }
+   ]
+  },
+  {
+   "start": 27.175,
+   "end": 36.857,
+   "num": "FEET",
+   "unit": "& MOUTHS",
+   "caption": "Other ways",
+   "fact": "LEARNING WITH WHAT'S LEFT",
+   "lines": [
+    {
+     "t": 27.175,
+     "d": 6.677,
+     "text": "Maybe our feet would grow clever instead. People born without arms already write and paint with their toes."
+    },
+    {
+     "t": 34.053,
+     "d": 2.304,
+     "text": "Mouths and jaws would carry the rest."
+    }
+   ]
+  },
+  {
+   "start": 36.857,
+   "end": 44.703,
+   "num": "0",
+   "unit": "BOOKS",
+   "caption": "No written word",
+   "fact": "KNOWLEDGE LIVES IN SONG",
+   "lines": [
+    {
+     "t": 36.857,
+     "d": 4.757,
+     "text": "Writing would be painfully slow, so knowledge would live in memory and song."
+    },
+    {
+     "t": 41.814,
+     "d": 2.389,
+     "text": "No books, no maps, no libraries."
+    }
+   ]
+  },
+  {
+   "start": 44.703,
+   "end": 54.086,
+   "num": "TINY",
+   "unit": "TOWNS",
+   "caption": "A smaller world",
+   "fact": "NO WHEELS \u00b7 NO MACHINES",
+   "lines": [
+    {
+     "t": 44.703,
+     "d": 4.437,
+     "text": "Building a wheel, a wall or an engine takes fingers that grip and turn."
+    },
+    {
+     "t": 49.341,
+     "d": 4.245,
+     "text": "So towns would stay tiny, and most of the planet would stay wild."
+    }
+   ]
+  },
+  {
+   "start": 54.086,
+   "end": 63.661,
+   "num": "HUGE",
+   "unit": "BRAIN MAP",
+   "caption": "Brains for hands",
+   "fact": "HANDS OWN A BIG SLICE OF MOTOR CORTEX",
+   "lines": [
+    {
+     "t": 54.086,
+     "d": 4.672,
+     "text": "Your hands control a huge slice of the brain area that moves your body."
+    },
+    {
+     "t": 58.958,
+     "d": 4.203,
+     "text": "Without them, our brains might have wired up for something else entirely."
+    }
+   ]
+  },
+  {
+   "start": 63.661,
+   "end": 71.187,
+   "num": "ALL",
+   "unit": "HAND-MADE",
+   "caption": "A different us",
+   "fact": "EVERYTHING WE BUILT",
+   "lines": [
+    {
+     "t": 63.661,
+     "d": 4.352,
+     "text": "Every city, every piano song, every handshake started with these."
+    },
+    {
+     "t": 68.213,
+     "d": 2.475,
+     "text": "So, what would you miss most without your hands?"
+    }
+   ]
+  }
+ ]
+}
