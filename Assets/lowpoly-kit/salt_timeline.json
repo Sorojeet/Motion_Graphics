@@ -1,0 +1,165 @@
+{
+ "duration": 77.911,
+ "segments": [
+  {
+   "start": 0.35,
+   "end": 9.946,
+   "num": "3.5%",
+   "unit": "SALT",
+   "caption": "Salt vanishes",
+   "fact": "SEAWATER \u2248 35 g PER kg",
+   "lines": [
+    {
+     "t": 0.35,
+     "d": 3.285,
+     "text": "What if all the salt vanished from the ocean in an instant?"
+    },
+    {
+     "t": 3.835,
+     "d": 5.611,
+     "text": "Seawater is about three and a half percent salt. Suddenly, every ocean is fresh water."
+    }
+   ]
+  },
+  {
+   "start": 9.946,
+   "end": 19.115,
+   "num": "166 m",
+   "unit": "THICK",
+   "caption": "Where did it go?",
+   "fact": "SALT SPREAD OVER ALL LAND",
+   "lines": [
+    {
+     "t": 9.946,
+     "d": 6.635,
+     "text": "That's a lot of salt. Spread over every continent, it would make a layer as tall as a forty storey building."
+    },
+    {
+     "t": 16.781,
+     "d": 1.835,
+     "text": "And now, it's simply gone."
+    }
+   ]
+  },
+  {
+   "start": 19.115,
+   "end": 29.458,
+   "num": "MOST",
+   "unit": "SEA LIFE",
+   "caption": "A silent reef",
+   "fact": "SALT SHOCK",
+   "lines": [
+    {
+     "t": 19.115,
+     "d": 5.504,
+     "text": "For sea life, it's a disaster. Fish, coral and plankton are built for salty water."
+    },
+    {
+     "t": 24.819,
+     "d": 4.139,
+     "text": "Fresh water floods their cells, and most of them die within days."
+    }
+   ]
+  },
+  {
+   "start": 29.458,
+   "end": 37.945,
+   "num": "~2.5%",
+   "unit": "DEEPER",
+   "caption": "Ships sit lower",
+   "fact": "FRESH WATER IS LESS DENSE",
+   "lines": [
+    {
+     "t": 29.458,
+     "d": 3.947,
+     "text": "Fresh water is less dense, so every ship floats a little lower."
+    },
+    {
+     "t": 33.605,
+     "d": 3.84,
+     "text": "Heavily loaded freighters suddenly ride dangerously deep."
+    }
+   ]
+  },
+  {
+   "start": 37.945,
+   "end": 48.949,
+   "num": "0\u00b0C",
+   "unit": "FREEZES",
+   "caption": "Ice everywhere",
+   "fact": "SEAWATER FREEZES AT \u22121.9\u00b0C",
+   "lines": [
+    {
+     "t": 37.945,
+     "d": 6.827,
+     "text": "Salt also kept the sea from freezing. Fresh water freezes at zero degrees, about two degrees sooner."
+    },
+    {
+     "t": 44.971,
+     "d": 3.477,
+     "text": "Winter harbours ice over, and polar ice spreads further."
+    }
+   ]
+  },
+  {
+   "start": 48.949,
+   "end": 58.779,
+   "num": "SLOW",
+   "unit": "CURRENTS",
+   "caption": "Currents stall",
+   "fact": "THERMOHALINE = HEAT + SALT",
+   "lines": [
+    {
+     "t": 48.949,
+     "d": 6.251,
+     "text": "The great ocean currents are driven by heat and salt. Without salt, part of that engine stalls."
+    },
+    {
+     "t": 55.399,
+     "d": 2.88,
+     "text": "Weather and climate could shift all around the world."
+    }
+   ]
+  },
+  {
+   "start": 58.779,
+   "end": 66.861,
+   "num": "\u221e",
+   "unit": "FRESH WATER",
+   "caption": "Drink the sea",
+   "fact": "NO DESALINATION NEEDED",
+   "lines": [
+    {
+     "t": 58.779,
+     "d": 3.883,
+     "text": "But there's one huge upside. The whole ocean is now drinkable."
+    },
+    {
+     "t": 62.862,
+     "d": 3.499,
+     "text": "Dry coastal cities would never run short of water again."
+    }
+   ]
+  },
+  {
+   "start": 66.861,
+   "end": 75.411,
+   "num": "NEW",
+   "unit": "OCEAN",
+   "caption": "A new sea",
+   "fact": "FRESHWATER LIFE MOVES IN",
+   "lines": [
+    {
+     "t": 66.861,
+     "d": 4.48,
+     "text": "Over time, river fish and plants would swim out and claim the open sea."
+    },
+    {
+     "t": 71.541,
+     "d": 3.371,
+     "text": "So, would a fresh ocean be a gift, or a catastrophe?"
+    }
+   ]
+  }
+ ]
+}
